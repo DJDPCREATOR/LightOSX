@@ -1,25 +1,3 @@
-![Status](https://shields.io)
-![Offline](https://shields.io)
-![Platforms](https://shields.io)
-![macOS](https://shields.io)
-![Hardware](https://shields.io)
-
-[![Download Latest Release](https://shields.io⬇_Download_Latest_Release_(Windows_/_Linux_/_macOS_/_HTML)-2ea44f?style=for-the-badge)](https://github.com/DJDPCREATOR/LightOSX/releases)
-
-> **⚠️ Hardware Control & Platform Notice:**
-> - **Browser Embeds:** Embedded web previews (such as Google Sites) restrict USB/Serial hardware permissions. For live DMX interface control, download the standalone `.html` file or native Desktop App from the **[Releases Page](https://github.com/DJDPCREATOR/LightOSX/releases)**.
-> - **Platform Status:** Windows (`x64`), Linux (`AppImage` & `tar.gz`), and Browser builds are tested. **macOS (`arm64` & `x64`) builds are currently untested**—feedback is welcome! *(Mac users: right-click the app > **Open** on first launch to bypass the unsigned developer warning.)*
-
-## Overview & Supported Hardware
-
-**LightOSX** is a free, 100% offline **DMX512 lighting controller**, **DJ performance pad deck**, and **sound-to-light show generator** available as a native Desktop App (Windows, Linux, macOS) or a zero-install single-file HTML5 web app.
-
-### Key Capabilities & Search Tags
-* **USB & Network DMX Interfaces:** Native support for **ENTTEC Open DMX**, **ENTTEC DMX USB Pro**, **DMXking**, generic **FTDI** adapters, **uDMX**, **Art-Net**, and **sACN (E1.31)**.
-* **Smart & PC Lighting:** Control **OpenRGB** devices (keyboards, mice, RAM, fans, LED strips), **Bluetooth Low Energy (BLE) LED strips**, virtual video/laser screens, and **Home Assistant** integrations.
-* **DJ & Live Performance Tools:** 64+ customizable **DJ performance pads** with choke groups, **MIDI controller mapping** (MIDI Learn), **BPM & beat detection**, system audio loopback capture, moving-head patterns, pixel-matrix displays, and an offline **natural-language chase/scene generator**.
-* **Zero Cloud or Internet Required:** Runs completely offline with local settings backup and optional GitHub Gist cloud sync.
-
 # LightOSX by DJDP: desktop app
 
 A standalone version of LightOSX. No browser, no Python, no helper programs: everything runs inside this one app, fully offline.
@@ -70,7 +48,83 @@ in the Show tab) and a looping video. Choose the display on the fixture card and
 ## Release notes
 
 Version numbers: the number in **Settings > About, app & shortcuts** (and in the window title and the Windows file properties) is LightOSX's own version. The "44.7.0" you may see elsewhere is the Electron engine (the program LightOSX runs inside), not LightOSX itself.
-New features raise the middle number (1.16.0 -> 1.17.0), fixes only raise the last one (1.16.0 -> 1.16.1).
+New features raise the middle number (2.1.1 -> 2.2.0), fixes only raise the last one (2.1.1 -> 2.1.2).
+
+### 2.14.0 - 16 Dec 2026
+- Fixtures tab: **Modern layout** (default, like FreeStyler): a list of groups on the side or along the top, the chosen group's fixtures in the main area, **+ Add fixtures**, and **Name, icon, picture** for every group. **Classic** is still there (Settings > Look & size).
+- DMX 512 map **Cell size** menu (Small, Large, Extra large, Huge) for touch.
+- **DDP** and **WLED UDP realtime** network outputs and an **OSC control input** (desktop apps only). KiNET is not included.
+- Home Assistant fixes (setup text for Home Assistant 2026.6 and newer, real state through `/api/state`, early commands no longer ignored); LaserCube and IDN frames were wrongly converted to Ether Dream format and are fixed (never tried on a real device).
+- Tested on Windows in the native preview build with simulated senders and receivers; the Windows package was started once; the Linux and macOS packages were only repacked.
+
+### 2.13.0 - 6 Dec 2026
+- Long-run hardening: hang watchdog (reloads a frozen window after about 45 s), memory safety valve (3 GB), 10-minute health line in the log, stale Art-Net senders forgotten; 14-minute soak test and crash-recovery tests passed on Linux.
+
+### 2.12.0 - 5 Dec 2026
+- Art-Net: several senders on one universe are merged (HTP, LTP or primary and backup); new Art-Net tools (find nodes with ArtPoll, ArtAddress, ArtIpProg, many outputs at once, ArtSync, ArtTimeCode in and out, ArtTrigger and ArtCommand in and out); output recorder and player. ArtRdm, ArtVlc and firmware updates are not included.
+
+### 2.11.0 - 4 Dec 2026
+- Nine new built-in plugins (Live FX, Auto haze, Cue prompter, DMX monitor, Stage heatmap, Companion / Stream Deck bridge, DIP switch calculator, Rig tester, Theme skin), also as .js files in the plugins folder; plugin interface gets releaseChannel, bpm and fixturePos.
+
+### 2.10.0 - 3 Dec 2026
+- Nothing switches on by itself at start-up; global undo/redo (header buttons, Ctrl+Z / Ctrl+Y); lights can tilt up to 180 degrees (straight up) with an optional stage ceiling; 3D grid in the 3D stage.
+
+### 2.9.0 - 3 Dec 2026
+- Stage sub-tabs read "2D stage" / "3D stage" with the 3D plugin on; every plugin (built-in too) can be deleted, Reset all brings built-in ones back and switches added plugins off, importing settings keeps deleted built-in plugins deleted; the Show tab has sub-menus (Timeline, Queue & library, Pads & ambient, Options); MIDI Control has a DJ pad MIDI choice (both ways, learn each pad, bank pad positions); instructions are no longer specific to one set of equipment.
+
+### 2.8.0 - 30 Nov 2026
+- Bigger Fixtures controls; header buttons for Audio to lights (on/off) and What is driving the lights (with Stop); Quick Groups raises the dimmer and has Release all; pad pickers and saves say which bank; MIDI bank pad positions (controller pad N plays position N of the selected bank, no per-pad learning); Show tab album art, BPM and key columns (letters or 8A) with tag reading and key detection
+
+### 2.7.0 - 29 Nov 2026
+- Fixtures tab cards size themselves (per group, wider tall cards, Per row, ⇔); DMX 512 is the first Stage sub-tab with channels per row/column; Colour schemes and True-black OLED merged; ten new plugins (Beat monitor, Spectrum, DMX scope, Touch pads, Setlist, Palette painter, Set timer, Fog timer, Walk test, Look snapshots); Quick Groups fixed for built-in profiles
+
+### 2.6.0 - 29 Nov 2026
+- Ableton Link plugin (tempo and beat sync with Ableton Live and other Link apps, desktop app); tested against the real Link library on one computer only
+- Fix: source builds now include laserdac.js
+
+### 2.5.0 - 29 Nov 2026
+- Stage depth setting (with Auto); LaserCube and IDN (desktop, UDP) and Helios (USB, WebUSB) network laser drivers, tested against simulators only, never on real lasers
+
+### 2.4.0 - 27 Nov 2026
+- Fix: moving heads and lasers now follow their Aim direction and Tilt in 2D and 3D; 3D beams are cut by walls and boxes; fixed-aim cue in 3D (see RELEASE-NOTES.md).
+
+### 2.3.0 - 26 Nov 2026
+- Stage backup/restore, DMX 512 patched/free summary and Next free address, 3D camera presets, DJ Pads find and last-triggered outline (see RELEASE-NOTES.md).
+
+### 2.2.0 - 26 Nov 2026
+- Three more built-in plugins in Settings > Plugins: Laser WebSocket bridge + zone and Quick Groups tab (True-black OLED became a Colour schemes choice in 2.7.0) (see RELEASE-NOTES.md).
+
+### 2.1.1 - 25 Nov 2026
+- **Collapsed groups:** a collapsed group no longer leaves a tall empty box; it is the header plus a row of chips (name and live colour of every light).
+- **Laser pro:** the "No-laser zone (where the audience is)" heading and the other bold headings are no longer cut off.
+- **Touch on the Stage (2D and 3D):** bigger touch targets, **☝ Select several**, a turn handle on a selected light, turn/length/thickness handles on a selected wall, pinch to zoom in 2D and 3D, two-finger turn in 3D, a *Height* drag mode in 3D, and − / + buttons on every number in the Stage and 3D panels. The panels above the Stage and 3D views keep their height so the picture no longer jumps while you drag.
+- **Interface size:** the slider now goes from 10% to 300% (was 70% to 150%, briefly 30% to 150% in 2.1.0), and fit-to-window may use the same range.
+
+### 2.1.0 - 24 Nov 2026
+**Fixtures tab**
+- The empty-patch message is centred. The arrow on a card no longer sticks out of it (long cards such as Bluetooth strips wrap), and a screen's expanded settings stay inside the card. **Expanded** can now be shrunk card by card with the arrow; **Compact** opens one card at a time as before.
+**Screens**
+- **Pixel matrix:** pixel count follows the screen's shape and resolution (or choose columns and rows, up to 256 × 144), **pixel shapes** (square, circle, diamond, wide and tall rectangle, hexagon, triangle, star, ring, plus), **reacts to sound** (brightness, bass, kick flash, equalizer, speed) and **my own colours**.
+- **📸 Screens to pad** saves what one or several screens show into a DJ pad. **＃ Identify screens** puts a number on every open screen. Video wall settings start at 1 × 1.
+**Stage and 3D**
+- **3D is editable:** pick, drag and Shift-drag lights and walls, type positions, heights, turn, fixed aim (direction and tilt from straight down), beam length and width, wall size and height. The 3D view no longer mirrors the stage left to right. Lights with a fixed aim are drawn that way in the Stage.
+**Network**
+- **Art-Net and sACN input** (desktop app; the single html file receives Art-Net through bridge.py or bridge.js, which now listen too), with merge modes and a universe offset. Your own output is not heard back.
+- **Unlimited universes:** type any number from 1 to 1024 in Settings and restart.
+- **Network lasers:** a Network laser fixture with a point-stream engine (patterns, blanking, corner dwell, picture size, colour limits, invert and swap, size limits, no-laser zone), an **arming switch that is off at every start**, Stop now, and an **Ether Dream** driver. A driver interface lets plugins add LaserCube, Helios, IDN and others.
+**Plugins**
+- New `LX` calls (`onFrame`, `storage`, `setChannel`, `pads`, `pressPad`, `registerLaserDriver`, `universes`), a `requires` field, `PLUGIN-DEVELOPER-GUIDE.md` and three example plugins.
+**Other**
+- The Interface size slider goes down to 30%. OpenRGB checked against a simulated server (handshake, device list, colour updates).
+
+### 2.0.0 - 23 Nov 2026
+**Plugins**
+- New **Plugins** page in Settings and a plugin interface (`register`, `api`) for your own .js plugins. Built in: **3D stage view** (3D tab in Stage), **Colour schemes** (including a Light scheme and accent colours) and **Laser pro** (invert/swap/limit X and Y, no-laser zone, colour maximums, heads, channel map export/import).
+**Stage**
+- **DMX 512** is now a sub-tab of Stage (with **Stage** and **3D**), no longer in Fixtures.
+- Lights with a direction (moving heads, lasers, screens, or any light with an angle limit) show their colour **in the beam** with **no ring**. **Beam length** per light (metres, with a stage width), **only shines between two angles** for any light, **walls and boxes** of custom size that cut beams off with shadows, lasers drawn with length and angle from their pattern, size and X position, names that fit their light (two lines, cut off after about 24 characters).
+**Other**
+- Tabs on **one row** (names shrink instead of wrapping). The preview bar shows **colour only** again. **Faders/page** is a drop-down of presets plus a number box and **★ Save** for your own presets. **Group masters** on the Simple Desk. Deleting a group that has lights asks first and has a box to delete the lights too (otherwise they move to Not in a group). The **Interface size** slider hides while fit-to-window is on.
 
 ### 1.16.0 - 22 Nov 2026
 **Chase generator: scenes and layers**
@@ -162,7 +216,7 @@ New features raise the middle number (1.16.0 -> 1.17.0), fixes only raise the la
 - **Developer mode** (Settings > Look & size): the DMX statistics bar at the bottom and the FPS / Loop numbers in the top bar only show when it is on (off by default).
 - **Fit the app to the window** is on by default (you can still switch it off).
 **Audio**
-- A note in the Audio tab and in the error message explains the Rekordbox "device in use" error: choose a different Windows sound output than the Pioneer / AlphaTheta controller (Ctrl+Win+V).
+- A note in the Audio tab and in the error message explains the Rekordbox "device in use" error: choose a different Windows sound output than your DJ controller's sound card (Ctrl+Win+V).
 **User guide**
 - New **USER-GUIDE.md** in every package explains every feature and the hidden tricks. It is replaced (not added to) with each version; these release notes keep the history.
 **Tested in the Linux build:** group mirror and opposite, RGB in a dimmer-led group, find over blackout and silence blackout, developer mode, DMX map columns, stage view size. Not tested on a touch screen, a Bluetooth strip or Windows.
